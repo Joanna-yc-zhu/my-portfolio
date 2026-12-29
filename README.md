@@ -18,7 +18,22 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Engineering case studies
+
+- Edit case study content in `lib/projects.ts`. The homepage summaries and static case study routes are generated from this data.
+- The shared page template is `app/projects/[slug]/page.tsx`.
+- Store approved project figures in `public/projects/` with descriptive alt text, accurate captions and pixel dimensions.
+- The website uses system fonts so builds do not depend on a Google Fonts request.
+
+## Checks before publishing
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+The test command uses Node.js 22.18 or newer, which supports the native TypeScript imports used by the tests. Review project claims and figures before merging a change into the production branch.
 
 ## Learn More
 

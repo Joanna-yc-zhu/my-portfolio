@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { caseStudies } from "@/lib/projects";
 type PortfolioData = {
   name: string;
   headline: string;
@@ -6,6 +8,7 @@ type PortfolioData = {
   education: { school: string; degree: string }[];
   languages: string[];
   projects: {
+    slug?: string;
     title: string;
     subtitle: string;
     description: string;
@@ -28,6 +31,7 @@ type PortfolioData = {
 type SectionTitleProps = {
   eyebrow: string;
   title: string;
+  dark?: boolean;
 };
 
 import type { ReactNode } from "react";
@@ -66,27 +70,9 @@ const portfolioData: PortfolioData = {
   ],
   languages: ["Mandarin Chinese", "English", "French", "Romanian", "Latin"],
   projects: [
-    {
-      title: "Extreme Weather Planning for Power Distribution Grids",
-      subtitle: "MSc Project · Imperial College London",
-      description:
-        "Explored planning approaches for extreme weather events on the power system distribution grid, combining optimisation and engineering decision-making.",
-      tags: ["Optimisation", "Power Systems", "Resilience"],
-    },
-    {
-      title: "Temperature Monitoring System for Diode Area Melting",
-      subtitle: "BEng Final-Year Project · University of Sheffield",
-      description:
-        "Developed a temperature monitoring system based on a two-colour photodiode and LabVIEW, demonstrating a lower-data alternative to high-resolution infrared sensing.",
-      tags: ["LabVIEW", "Java", "Instrumentation", "Electronics"],
-    },
-    {
-      title: "Product Benchmarking Tool",
-      subtitle: "Field Application Engineer Internship · Suzhou Lvson Electronics",
-      description:
-        "Built a comparison tool to benchmark competing products on specifications and pricing, helping communicate technical advantages in commercial discussions.",
-      tags: ["Excel", "Product Analysis", "Technical Communication"],
-    },
+    ...caseStudies.map(({ slug, title, subtitle, description, tags }) => ({
+      slug, title, subtitle, description, tags,
+    })),
   ],
   experience: [
     {
@@ -147,13 +133,13 @@ function validatePortfolioData(data: PortfolioData | null | undefined): boolean 
   return true;
 }
 
-function SectionTitle({ eyebrow, title }: SectionTitleProps) {
+function SectionTitle({ eyebrow, title, dark = false }: SectionTitleProps) {
   return (
     <div>
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
+      <p className={`text-sm font-semibold uppercase tracking-[0.2em] ${dark ? "text-slate-300" : "text-slate-500"}`}>
         {eyebrow}
       </p>
-      <h2 className="mt-2 text-3xl font-semibold text-slate-900">{title}</h2>
+      <h2 className={`mt-2 text-3xl font-semibold ${dark ? "text-white" : "text-slate-900"}`}>{title}</h2>
     </div>
   );
 }
@@ -270,11 +256,11 @@ export default function PortfolioWebsite() {
 
       <section id="projects" className="mx-auto max-w-6xl px-6 py-12 lg:px-8">
         <SectionTitle eyebrow="Selected Work" title="Projects" />
-        <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           {data.projects.map((project) => (
             <article
               key={project.title}
-              className="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-lg"
+              className="flex flex-col rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:shadow-lg"
             >
               <p className="text-sm text-slate-500">{project.subtitle}</p>
               <h3 className="mt-2 text-xl font-semibold text-slate-900">{project.title}</h3>
@@ -286,6 +272,13 @@ export default function PortfolioWebsite() {
                   <Pill key={project.title + tag}>{tag}</Pill>
                 ))}
               </div>
+              {project.slug && (
+                <div className="mt-auto pt-6">
+                  <Link href={`/projects/${project.slug}`} className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900" aria-label={`Read case study: ${project.title}`}>
+                    Read case study <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              )}
             </article>
           ))}
         </div>
@@ -314,7 +307,7 @@ export default function PortfolioWebsite() {
           </div>
 
           <div className="rounded-[2rem] bg-slate-900 p-8 text-white shadow-sm">
-            <SectionTitle eyebrow="Toolkit" title="Skills" />
+            <SectionTitle eyebrow="Toolkit" title="Skills" dark />
             <div className="mt-8 flex flex-wrap gap-3">
               {data.skills.map((skill) => (
                 <Pill key={skill} dark>
