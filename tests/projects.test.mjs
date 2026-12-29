@@ -32,3 +32,27 @@ test("all three existing public projects have dedicated pages", () => {
     assert.ok(getCaseStudy(slug));
   }
 });
+
+test("the two report-based case studies include evidence and qualifications", () => {
+  for (const [slug, figureCount] of [
+    ["power-distribution-planning", 2],
+    ["dam-temperature-monitoring", 3],
+  ]) {
+    const project = getCaseStudy(slug);
+    assert.ok(project);
+    for (const field of ["highlights", "contributions", "approach", "results", "limitations", "sources"]) {
+      assert.ok(project[field].length, `${slug}: ${field}`);
+    }
+    assert.equal(project.figures.length, figureCount);
+    assert.equal(new Set(project.figures.map(({ src }) => src)).size, figureCount);
+  }
+  assert.match(getCaseStudy("power-distribution-planning").limitations.join(" "), /assum/);
+  assert.match(getCaseStudy("dam-temperature-monitoring").limitations.join(" "), /calibration/);
+});
+
+test("original project summary remains accessible without invented evidence", () => {
+  const benchmarking = getCaseStudy("product-benchmarking-tool");
+  assert.ok(benchmarking);
+  assert.ok(benchmarking.description.includes("comparison tool"));
+  assert.equal(benchmarking.figures.length, 0);
+});

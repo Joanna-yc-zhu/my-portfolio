@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <div className="flex items-center justify-center bg-white p-3">
                       <Image src={figure.src} width={figure.width} height={figure.height} alt={figure.alt} className="h-auto w-full object-contain" sizes="(max-width: 767px) 90vw, 450px" />
                     </div>
-                    <figcaption className="border-t border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-600">{figure.caption}</figcaption>
+                    <figcaption className="border-t border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-600">{figure.caption} <a href={figure.src} target="_blank" rel="noreferrer" className="mt-2 block font-medium text-slate-900 underline underline-offset-4">View full figure (opens in a new tab)</a></figcaption>
                   </figure>
                 ))}
               </div>
